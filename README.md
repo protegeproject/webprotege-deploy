@@ -236,3 +236,11 @@ http://webprotege-local.edu:8025.
 The SMTP settings are defined in the Keycloak realm JSON
 ([`webprotege.json`](https://github.com/protegeproject/webprotege-keycloak/blob/main/webprotege.json))
 under `smtpServer`.
+
+To send real email, configure both senders:
+
+- Backend (invitations, notifications): set `SMTP_HOST`, `SMTP_PORT` and
+  `SMTP_FROM` (a plain address, without a display name) in `.env`.  The
+  server must accept mail without a login.
+- Keycloak (email verification, password reset): in the admin console, open
+  the webprotege realm, then *Realm settings > Email*.
