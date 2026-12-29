@@ -316,8 +316,9 @@ services:
       # comment/watch notifications); the backend reads them from -D flags.
       JDK_JAVA_OPTIONS: >-
         --add-opens java.base/sun.net=ALL-UNNAMED
-        -Dmail.smtp.host=mailpit
-        -Dmail.smtp.port=1025
+        -Dmail.smtp.host=${SMTP_HOST:-mailpit}
+        -Dmail.smtp.port=${SMTP_PORT:-1025}
+        ${SMTP_FROM:+-Dmail.smtp.from=${SMTP_FROM}}
     logging:
       driver: "json-file"
       options:
