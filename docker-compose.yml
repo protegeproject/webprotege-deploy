@@ -61,7 +61,7 @@ services:
       - webprotege
 
   minio:
-    image: minio/minio:RELEASE.2024-05-10T01-41-38Z
+    image: pgsty/silo:RELEASE.2026-12-26T00-00-00Z
     command: [ "server", "/data", "--console-address", ":9001" ]
     restart: always
     volumes:
